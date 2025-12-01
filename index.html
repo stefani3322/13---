@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коллекция студентов</title>
+</head>
+<body>
+    <h1>Список студентов</h1>
+    <a href="{{ url_for('add_student') }}">Добавить студента</a> | 
+    <a href="{{ url_for('search_student') }}">Поиск студента</a>
+    
+    <h2>Все студенты</h2>
+    <table border="1">
+        <tr>
+            <th>Имя</th>
+            <th>Возраст</th>
+            <th>Действия</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.age }}</td>
+            <td>
+                <a href="{{ url_for('delete_student', id=student.id) }}">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Сортировка</h2>
+    <a href="{{ url_for('sort_students', field='name') }}">По имени</a> | 
+    <a href="{{ url_for('sort_students', field='age') }}">По возрасту</a>
+</body>
+</html>
